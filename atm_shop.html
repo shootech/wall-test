@@ -61,6 +61,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')try{parent.postMessage({atm:'
   s=all.find(x=>x.name===n&&x.tel===t)||all.find(x=>x.name===n)||(n?null:all.find(x=>x.sample));}catch(e){}
  if(!s)s={id:'x',name:n||'나이스 안마원',addr:q.get('a')||'',tel:t,region:q.get('rg')||'',gu:q.get('g')||''};
  window.SHOP=s;document.title=s.name+' · All That Massage';
- const sc=document.createElement('script');sc.src='atm_engine.js?v='+Math.floor(Date.now()/60000);document.body.appendChild(sc);})();
+ const sc=document.createElement('script');sc.src='atm_engine.js?v='+(q.get('v')||'0');/* 1210: 1분마다 바뀌던 번호 대신 판 번호 — 한 번 받은 엔진을 모든 VR룸이 같이 씀 */document.body.appendChild(sc);})();
 </script>
 </body></html>
