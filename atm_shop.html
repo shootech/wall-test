@@ -2,18 +2,19 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#e6e9ef">
-<title>안마원 · All That Massage</title>
+<title>All That Massage</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e6e9ef;--sd:#c2c7d1;--acc:#7a5cc4}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;transition:background .4s;user-select:none;-webkit-user-select:none}
 #stage{position:fixed;inset:0}#stage canvas{display:block;touch-action:none}
-.dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);display:flex;gap:14px;z-index:5}
-.dock button{border:1px solid color-mix(in srgb,var(--bg) 91%,#000);background:var(--bg);border-radius:2rem;padding:.7rem 1.3rem;font-weight:800;font-size:15px;line-height:1;font-family:inherit;white-space:nowrap;color:color-mix(in srgb,var(--acc) 80%,#000);cursor:pointer;
+.dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);display:flex;gap:6px;z-index:5;flex-wrap:wrap;justify-content:center;width:max-content;max-width:97vw}
+.stk .dock{gap:4px;bottom:calc(env(safe-area-inset-bottom,0px) + 44px)!important}.stk .dock button{font-size:7px;padding:.3rem .55rem}.stk .cr{right:50%!important;transform:translateX(50%);bottom:calc(env(safe-area-inset-bottom,0px) + 9px)!important}/* 블록 111: 견본 단추가 한 줄에 안 들어가면 여러 줄로, 카피라이트는 그 아래 가운데로 */
+.dock button{border:1px solid color-mix(in srgb,var(--bg) 91%,#000);background:var(--bg);border-radius:2rem;padding:.32rem .6rem;font-weight:800;font-size:7px;line-height:1;font-family:inherit;white-space:nowrap;color:color-mix(in srgb,var(--acc) 80%,#000);cursor:pointer;
   box-shadow:3px 3px 6px var(--sd),-3px -3px 6px #fff;transition:all .2s ease;display:flex;gap:8px;align-items:center}
 .dock button:hover,.dock button:active{box-shadow:inset 2px 2px 5px var(--sd),inset -3px -3px 7px #fff}
-.hint{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);text-align:center;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--acc) 40%,#666);z-index:5;pointer-events:none;opacity:.85}
+.hint{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 12px);text-align:center;font-size:14px;font-weight:800;color:color-mix(in srgb,var(--acc) 62%,#222);z-index:5;pointer-events:none;text-shadow:0 0 5px #fff,0 0 2px #fff,0 0 9px #fff}/* 블록 110: 유리 벽 위에서 안내글이 흐려 안 읽히던 것 — 글씨를 진하게, 둘레에 흰 번짐 */
 </style><style>
 #ov{position:fixed;inset:0;z-index:20;background:rgba(230,233,239,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 #ov.on{opacity:1;pointer-events:auto}
@@ -47,18 +48,18 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-famil
 .stamp{position:absolute;right:14px;bottom:10px;width:78px;height:78px;transform:rotate(-12deg) scale(1.6);opacity:0;animation:stamp .35s cubic-bezier(.2,1.6,.4,1) forwards;mix-blend-mode:multiply}
 @keyframes pin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes stamp{to{opacity:.88;transform:rotate(-12deg) scale(1)}}
+.dock{display:none!important}/* 1210 전체 적용: 견본 시험 단추(흔들기·테마)는 손님 화면에서 숨김 */
 </style></head><body>
 <div id="stage"></div>
-<div class="hint">흔들거나 빈 곳을 톡 · 명패를 위아래로 쓸면 양꼬치처럼 돌아가요</div>
 <div id="ov"><div id="sheet"></div></div>
 <div class="dock"><button id="shakeBtn">흔들기</button><button id="themeBtn">테마 · <span id="themeName"></span></button></div>
-
-<script>/* 안마원 찾기 벽·지도에서 가게로 들어올 때: 가게 정보 찾아 공용 엔진으로 그림 */
+<script>/* 안마원 찾기 벽·지도에서 가게로 들어올 때 (블록 146 전체 적용 12/10): 가게 정보 찾아 공용 엔진으로 그림 */
+/* 1210: 벽 안(iframe)에서 열리면 embed 표시 — 휠·손가락으로 줄이면 벽으로 나가게 */try{if(parent!==window&&!/[?&#]embed\b/.test(location.search+location.hash))history.replaceState(null,'',location.pathname+location.search+(location.search?'&':'?')+'embed=1'+location.hash)}catch(e){}
 (async()=>{const q=new URLSearchParams(location.search),n=q.get('n')||'',t=q.get('t')||'';
  let s=null;try{const all=Object.values(await fetch('shops_all.json').then(r=>r.json()));
   s=all.find(x=>x.name===n&&x.tel===t)||all.find(x=>x.name===n)||(n?null:all.find(x=>x.sample));}catch(e){}
- if(!s)s={id:'x',name:n,addr:q.get('a')||'',tel:t,region:q.get('rg')||'',gu:q.get('g')||''};
+ if(!s)s={id:'x',name:n||'나이스 안마원',addr:q.get('a')||'',tel:t,region:q.get('rg')||'',gu:q.get('g')||''};
  window.SHOP=s;document.title=s.name+' · All That Massage';
- const sc=document.createElement('script');sc.src='atm_engine.js?v='+Math.floor(Date.now()/60000);/* 1123: 엔진을 바꾸면 1분 안에 모든 기기에 새 판 */document.body.appendChild(sc);})();
+ const sc=document.createElement('script');sc.src='atm_engine.js?v='+Math.floor(Date.now()/60000);document.body.appendChild(sc);})();
 </script>
 </body></html>
