@@ -832,7 +832,7 @@ body.m3 #chips{display:none!important}body.m3 #card:not(.on){display:none!import
 #shopLayer .dock button{border:1px solid color-mix(in srgb,var(--bg) 91%,#000);background:var(--bg);border-radius:2rem;padding:.7rem 1.3rem;font-weight:800;font-size:15px;line-height:1;font-family:inherit;white-space:nowrap;color:#5a5f6c;box-shadow:3px 3px 6px var(--sd),-3px -3px 6px #fff;transition:all .2s ease;display:flex;gap:8px;align-items:center}
 #shopLayer .dock button:active{box-shadow:inset 2px 2px 5px var(--sd),inset -3px -3px 7px #fff}
 #shopLayer .hint{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 70px);text-align:center;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--acc) 40%,#666);z-index:5;pointer-events:none}
-#shopLayer #back{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:22;height:46px;padding:0 20px;border-radius:23px;border:1px solid color-mix(in srgb,var(--bg) 91%,#000);background:var(--bg);font:800 15px "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#5a5f6c;box-shadow:3px 3px 6px var(--sd),-3px -3px 6px #fff}
+#shopLayer #back{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:22;height:23px;padding:0 10px;border-radius:12px;font-size:9px!important;border:1px solid color-mix(in srgb,var(--bg) 91%,#000);background:var(--bg);font:800 15px "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#5a5f6c;box-shadow:3px 3px 6px var(--sd),-3px -3px 6px #fff}
 #shopLayer #back:active{box-shadow:inset 2px 2px 5px var(--sd),inset -3px -3px 7px #fff}
 #map3.on.fade{opacity:0;transition:opacity .36s ease}</style><script>/* 한글 점자 변환 (한국 점자 규정 기본: 초성·중성·종성, 약자 가~하·억~것, 성·정·청, 된소리, 숫자, 로마자)
    — 가게 이름용 간이판. 닷 스튜디오 엔진 v6로 바꿔 끼울 수 있게 같은 이름(toBraille)으로 둠 */
@@ -4803,7 +4803,7 @@ window.__wallTiltSet=function(x,y){cBX=x;cBY=y;setTg();dirty=true;};
 })()
 </script>
 <style>
-#shopLayer #helpBtn{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:22;width:46px;height:46px;border-radius:50%;border:1px solid color-mix(in srgb,var(--bg) 91%,#000);background:var(--bg);font:800 20px "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#7a3fd1;box-shadow:3px 3px 6px var(--sd,#c2c7d1),-3px -3px 6px #fff;cursor:pointer}
+#shopLayer #helpBtn,#helpPop,#shopLayer #helpBtn,#shopLayer #helpPop{display:none!important}/* 1210 시우님: VR룸 물음표 없앰, 홈 단추 반 크기 */#helpBtn{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:22;width:46px;height:46px;border-radius:50%;border:1px solid color-mix(in srgb,var(--bg) 91%,#000);background:var(--bg);font:800 20px "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#7a3fd1;box-shadow:3px 3px 6px var(--sd,#c2c7d1),-3px -3px 6px #fff;cursor:pointer}
 #shopLayer #helpBtn:active{box-shadow:inset 2px 2px 5px var(--sd,#c2c7d1),inset -3px -3px 7px #fff}
 #shopLayer #helpPop{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(230,233,239,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:hpIn .18s ease-out}
 #shopLayer #helpPop[hidden]{display:none}
@@ -4860,7 +4860,7 @@ window.__warmVR=function(){if(window.__warmed)return;window.__warmed=1;const v=w
  try{fetch('atm_engine.js?v='+v).catch(()=>{window.__warmed=0});fetch('shops_all.json').catch(()=>{});fetch('atm_shop.html').catch(()=>{});}catch(e){window.__warmed=0}};
 addEventListener('load',()=>{const go=()=>window.__warmVR();window.requestIdleCallback?requestIdleCallback(go,{timeout:6000}):setTimeout(go,4000);});</script>
 <script>/* 1210 시우님: 설치한 앱(홈 화면)도 새 판이 올라가면 저절로 바뀌게 — 열 때·다시 볼 때마다 깃허브에서 판 번호를 확인 */
-window.__ATM_VER="20261210-1752";(function(){let busy=0;function chk(){if(busy)return;const L=document.getElementById('shopLayer');if(L&&!L.hidden)return;busy=1;
+window.__ATM_VER="20261210-1825";(function(){let busy=0;function chk(){if(busy)return;const L=document.getElementById('shopLayer');if(L&&!L.hidden)return;busy=1;
 fetch('atm.html?x='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/__ATM_VER="([^"]+)"/);if(m&&m[1]!==window.__ATM_VER)location.replace(location.pathname+'?v='+m[1]+location.hash);}).catch(()=>{}).finally(()=>{busy=0});}
 addEventListener('load',()=>setTimeout(chk,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});addEventListener('pageshow',e=>{if(e.persisted)chk();});})();</script>
 </body>
