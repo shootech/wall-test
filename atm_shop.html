@@ -55,6 +55,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-famil
 <div class="dock"><button id="shakeBtn">흔들기</button><button id="themeBtn">테마 · <span id="themeName"></span></button></div>
 <script>/* 안마원 찾기 벽·지도에서 가게로 들어올 때 (블록 146 전체 적용 12/10): 가게 정보 찾아 공용 엔진으로 그림 */
 /* 1210: 벽 안(iframe)에서 열리면 embed 표시 — 휠·손가락으로 줄이면 벽으로 나가게 */try{if(parent!==window&&!/[?&#]embed\b/.test(location.search+location.hash))history.replaceState(null,'',location.pathname+location.search+(location.search?'&':'?')+'embed=1'+location.hash)}catch(e){}
+addEventListener('keydown',e=>{if(e.key==='Escape')try{parent.postMessage({atm:'exit',ok:1},'*')}catch(_){}});/* 1210: 가게 안에서 Esc = 나가기 */
 (async()=>{const q=new URLSearchParams(location.search),n=q.get('n')||'',t=q.get('t')||'';
  let s=null;try{const all=Object.values(await fetch('shops_all.json').then(r=>r.json()));
   s=all.find(x=>x.name===n&&x.tel===t)||all.find(x=>x.name===n)||(n?null:all.find(x=>x.sample));}catch(e){}
